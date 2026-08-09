@@ -47,7 +47,7 @@ const debug = {
     gates: false,
     mouse: false,
     fps: false,
-    debugInChat: true,
+    debugInChat: false,
     error() {
         throw new Error("TEST ERROR")
     }

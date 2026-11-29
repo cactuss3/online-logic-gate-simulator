@@ -19,7 +19,7 @@ canvas {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 10px;
+  gap: 90px;
 
   max-width: calc(100% - 20px);
   box-sizing: border-box;

@@ -1,144 +1,153 @@
+/* =========================================================
+   BASE
+   ========================================================= */
+
 html,
 body {
-  margin: 0;
-  padding: 0;
-  background-color: #191a1b;
+    margin: 0;
+    padding: 0;
+    background-color: #191a1b;
 }
 
 canvas {
-  display: block;
+    display: block;
 }
 
-/* ===== MENU ===== */
+/* =========================================================
+   MENU
+   ========================================================= */
 
 #menu {
-  position: fixed;
-  bottom: 10px;
-  left: 50%;
+    position: fixed;
+    bottom: 10px;
+    left: 50%;
 
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
 
-  max-width: calc(100% - 20px);
-  box-sizing: border-box;
-  padding: 10px;
+    max-width: calc(100% - 20px);
+    box-sizing: border-box;
+    padding: 10px;
 
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(12px);
-  border-radius: 20px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
 
-  overflow: hidden;
+    overflow: hidden;
 
-  /* Estado inicial: oculto y preparado para aceleración por hardware */
-  opacity: 0;
-  will-change: transform, opacity, filter;
+    opacity: 0;
+    will-change: transform, opacity, filter;
 
-  /* ANIMACIÓN PROFESIONAL: Sube con un rebase elástico suave en 0.75s */
-  animation: subirMenuProfesional 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-  
-  /* Retraso de inicio antes de subir */
-  animation-delay: 0.5s;
+    animation: subirMenuProfesional 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    animation-delay: 0.5s;
 }
 
-/* ===== BOTONES NORMALES ===== */
-
 #menu button:not(#deleteButton) {
-  min-width: 120px;
-  padding: 10px 16px;
+    min-width: 120px;
+    padding: 10px 16px;
 
-  border: none;
-  border-radius: 10px;
+    border: none;
+    border-radius: 10px;
 
-  background: rgba(85, 85, 85, 0.655);
-  color: white;
-  font-size: 20px;
-  font-weight: 600;
-  cursor: pointer;
+    background: rgba(85, 85, 85, 0.655);
+    color: white;
+    font-size: 20px;
+    font-weight: 600;
+    cursor: pointer;
 
-  transition:
-    transform 0.35s ease,
-    opacity 0.35s ease,
-    background 0.2s ease;
+    transition: transform 0.35s ease, opacity 0.35s ease, background 0.2s ease;
 }
 
 #menu button:not(#deleteButton):hover {
-  background: rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.25);
 }
 
 #menu button:not(#deleteButton):active {
-  transform: scale(0.97);
+    transform: scale(0.97);
 }
 
 /* Los botones normales bajan al mostrar Delete */
-
 #menu.hide button:not(#deleteButton) {
-  transform: translateY(80px);
-  opacity: 0;
-  pointer-events: none;
+    transform: translateY(80px);
+    opacity: 0;
+    pointer-events: none;
 }
 
 /* ===== DELETE BUTTON ===== */
 
 #deleteButton {
-  position: absolute;
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    top: 10px;
+    bottom: 10px;
 
-  left: 10px;
-  right: 10px;
-  top: 10px;
-  bottom: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 
-  display: flex;
-  justify-content: center;
-  align-items: center;
+    border: none;
+    border-radius: 10px;
 
-  border: none;
-  border-radius: 10px;
+    background-color: #d32f2f;
+    color: white;
+    font-size: 22px;
+    font-weight: 600;
+    cursor: pointer;
 
-  background-color: #d32f2f;
-  color: white;
-  font-size: 22px;
-  font-weight: 600;
-  cursor: pointer;
+    box-shadow:
+        0 0 6px rgba(255, 0, 0, 0.25),
+        0 0 12px rgba(255, 0, 0, 0.15);
 
-  /* Brillo suave por defecto */
-  box-shadow:
-    0 0 6px rgba(255, 0, 0, 0.25),
-    0 0 12px rgba(255, 0, 0, 0.15);
+    opacity: 0;
+    transform: translateY(-60px);
+    pointer-events: none;
 
-  opacity: 0;
-  transform: translateY(-60px);
-  pointer-events: none;
-
-  transition:
-    transform .35s ease,
-    opacity .35s ease,
-    background-color .2s ease,
-    box-shadow .2s ease;
+    transition:
+        transform 0.35s ease,
+        opacity 0.35s ease,
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
 #deleteButton:hover {
-  background-color: #ff3b3b;
+    background-color: #ff3b3b;
 
-  /* Brillo intenso al pasar el ratón */
-  box-shadow:
-    0 0 12px rgba(255, 0, 0, 0.5),
-    0 0 24px rgba(255, 0, 0, 0.3),
-    0 0 40px rgba(255, 0, 0, 0.2);
+    box-shadow:
+        0 0 12px rgba(255, 0, 0, 0.5),
+        0 0 24px rgba(255, 0, 0, 0.3),
+        0 0 40px rgba(255, 0, 0, 0.2);
 }
 
 #deleteButton:active {
-  transform: translateY(0) scale(0.98);
+    transform: translateY(0) scale(0.98);
 }
 
 #deleteButton.show {
-  opacity: 1;
-  transform: translateY(0);
-  pointer-events: auto;
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
 }
 
-/* ===== ACCEPT DATA SAVE ===== */
+@keyframes subirMenuProfesional {
+    0% {
+        transform: translateX(-50%) translateY(120px) scale(0.92);
+        opacity: 0;
+        filter: blur(8px);
+    }
+
+    100% {
+        transform: translateX(-50%) translateY(0) scale(1);
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+/* =========================================================
+   DATA BANNER (aviso de cookies)
+   ========================================================= */
 
 #dataBanner {
     position: fixed;
@@ -170,24 +179,20 @@ canvas {
 #dataBanner.show {
     visibility: visible;
     pointer-events: auto;
-
-    animation: aparecerBanner 0.85s
-               cubic-bezier(0.22, 1, 0.36, 1)
-               forwards;
+    animation: aparecerBanner 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
+
 #dataBanner.hide {
     visibility: visible;
     pointer-events: none;
-
-    animation: desaparecerBanner 0.45s
-               cubic-bezier(0.4, 0, 0.2, 1)
-               forwards;
+    animation: desaparecerBanner 0.45s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
 #dataBanner p {
     margin: 0;
     font-weight: 500;
 }
+
 #dataBanner button {
     margin-top: 18px;
     margin-right: 10px;
@@ -203,12 +208,12 @@ canvas {
     cursor: pointer;
 }
 
-#acceptBtn {
+#accept-btn {
     background-color: #00b4d8;
     color: white;
 }
 
-#rejectBtn {
+#reject-btn {
     background-color: #f1f1f1;
     color: #222;
 }
@@ -230,12 +235,14 @@ canvas {
         filter: blur(0);
     }
 }
+
 @keyframes desaparecerBanner {
     0% {
         transform: translateX(0) scale(1);
         opacity: 1;
         filter: blur(0);
     }
+
     100% {
         transform: translateX(-45px) scale(0.98);
         opacity: 0;
@@ -243,22 +250,408 @@ canvas {
     }
 }
 
-/* ===== KEYFRAMES ENTRADA MENÚ (PREMIUM EFFECT) ===== */
+/* =========================================================
+   SETTINGS OVERLAY (fondo oscurecido, cierra al hacer clic fuera)
+   ========================================================= */
 
-@keyframes subirMenuProfesional {
-  0% {
-    /* Comienza abajo, invisible y muy borroso para simular velocidad */
-    transform: translateX(-50%) translateY(120px) scale(0.92);
+#settingsOverlay {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+
+    z-index: 999998;
+
     opacity: 0;
-    filter: blur(8px);
-  }
-  /* El "cubic-bezier" se encarga de estirar el menú un poco más arriba de su posición 
-     final (overshoot) y luego asentarlo suavemente sin necesidad de pasos intermedios */
-  100% {
-    /* Llega a su posición exacta, nítido y a tamaño real */
-    transform: translateX(-50%) translateY(0) scale(1);
-    opacity: 1;
-    filter: blur(0);
-  }
+    visibility: hidden;
+    pointer-events: none;
+
+    transition: opacity 0.35s ease;
 }
 
+#settingsOverlay.show {
+    visibility: visible;
+    pointer-events: auto;
+    opacity: 1;
+}
+
+#settingsOverlay.hide {
+    visibility: visible;
+    pointer-events: none;
+    opacity: 0;
+}
+
+/* =========================================================
+   SETTINGS PANEL
+   ========================================================= */
+
+#settings,
+#settings * {
+    box-sizing: border-box;
+}
+
+#settings {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    z-index: 999999;
+
+    width: min(520px, calc(100vw - 40px));
+    max-height: calc(100vh - 60px);
+    padding: 30px 32px 32px;
+
+    background: rgba(25, 26, 27, 0.95);
+    color: white;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 18px;
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.6),
+        0 0 30px rgba(255, 255, 255, 0.05);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    will-change: transform, opacity, filter;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow-y: auto;
+
+    font-family: Arial, sans-serif;
+}
+
+/* ===== CABECERA + BOTÓN CERRAR ===== */
+
+.settings-header {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    padding-bottom: 20px;
+}
+
+#settings h1 {
+    margin: 0;
+
+    font-size: 27px;
+    font-weight: 700;
+    color: white;
+    text-align: center;
+    letter-spacing: 0.2px;
+}
+
+#settings button.settings-close {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 32px;
+    height: 32px;
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.7);
+
+    cursor: pointer;
+
+    transition: background 0.2s ease, color 0.2s ease, transform 0.25s ease;
+}
+
+.settings-close svg {
+    width: 16px;
+    height: 16px;
+}
+
+#settings button.settings-close:hover {
+    background: rgba(255, 255, 255, 0.18);
+    color: white;
+    transform: translateY(-50%) rotate(90deg);
+}
+
+#settings button.settings-close:active {
+    transform: translateY(-50%) rotate(90deg) scale(0.92);
+}
+
+/* ===== APARTADOS ===== */
+
+.settings-section {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+
+    padding: 22px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.settings-section:first-of-type {
+    border-top: none;
+    padding-top: 0;
+}
+
+.settings-section:last-of-type:not(.settings-section--danger) {
+    padding-bottom: 2px;
+}
+
+.eyebrow {
+    display: block;
+
+    margin: 0;
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #00b4d8;
+
+    text-align: center;
+}
+
+.settings-desc {
+    margin: -4px 0 0;
+
+    font-size: 13px;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.55);
+
+    text-align: center;
+}
+
+/* ===== CAMPO "SKETCH NAME" ===== */
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#settings label {
+    margin: 0;
+
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.6);
+
+    text-align: center;
+}
+
+#settings input[type="text"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 14px;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    outline: none;
+
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+
+    transition: background 0.2s ease, border 0.2s ease, box-shadow 0.2s ease;
+}
+
+#settings input[type="text"]::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+#settings input[type="text"]:focus {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(0, 180, 216, 0.7);
+    box-shadow: 0 0 0 3px rgba(0, 180, 216, 0.12);
+}
+
+/* ===== BOTONES GENERALES ===== */
+
+#settings button {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 16px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: rgba(85, 85, 85, 0.655);
+    color: white;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+#settings button:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-1px);
+}
+
+#settings button:active {
+    transform: scale(0.97);
+}
+
+#settings button:focus-visible,
+.settings-close:focus-visible {
+    outline: 2px solid #00b4d8;
+    outline-offset: 2px;
+}
+
+.settings-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+/* ===== DANGER ZONE ===== */
+
+.settings-section--danger {
+    margin-top: 6px;
+    margin-bottom: 4px;
+
+    padding: 22px;
+    border: 1px solid rgba(211, 47, 47, 0.35);
+    border-radius: 12px;
+    background: rgba(211, 47, 47, 0.07);
+}
+
+.settings-section--danger .eyebrow {
+    color: #ff6b6b;
+}
+
+#settings #clearSketchButton {
+    background: #d32f2f;
+    color: white;
+
+    box-shadow:
+        0 0 6px rgba(255, 0, 0, 0.25),
+        0 0 12px rgba(255, 0, 0, 0.15);
+}
+
+#settings #clearSketchButton:hover {
+    background: #ff3b3b;
+
+    box-shadow:
+        0 0 12px rgba(255, 0, 0, 0.50),
+        0 0 24px rgba(255, 0, 0, 0.30),
+        0 0 40px rgba(255, 0, 0, 0.20);
+}
+
+/* ===== ANIMACIONES DEL PANEL ===== */
+
+#settings.show {
+    visibility: visible;
+    pointer-events: auto;
+    animation: aparecerSettings 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+#settings.hide {
+    visibility: visible;
+    pointer-events: none;
+    animation: desaparecerSettings 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes aparecerSettings {
+    0% {
+        transform: translate(-50%, -50%) scaleX(0.90) scaleY(0.2);
+        opacity: 0;
+        filter: blur(10px);
+    }
+    100% {
+        transform: translate(-50%, -50%) scaleX(1) scaleY(1);
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+@keyframes desaparecerSettings {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+        filter: blur(0);
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(0.94);
+        opacity: 0;
+        filter: blur(4px);
+    }
+}
+
+/* ===== BOTÓN AJUSTES (flotante) ===== */
+
+#settingsButton {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+
+    width: 140px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 12px;
+
+    background: rgba(85, 85, 85, 0.655);
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+
+    z-index: 1000000;
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+#settingsButton:hover {
+    background: rgba(255, 255, 255, 0.18);
+    transform: scale(1.05);
+}
+
+#settingsButton:active {
+    transform: scale(0.95);
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 500px) {
+    #settings {
+        width: calc(100vw - 30px);
+        padding: 24px 22px 26px;
+    }
+}

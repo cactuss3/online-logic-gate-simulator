@@ -1,26 +1,73 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
 
-    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.11/lib/p5.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.11/lib/addons/p5.sound.min.js"></script>
-    <link rel="stylesheet" type="text/css" href="style.css">
-    <meta charset="utf-8" />
-    
-  </head>
-  <body>
-    <main>
-    </main>
-    <script src="sketch.js"></script>
-    <div id="menu">
-      <button id="deleteButton">Delete</button>
+<head>
+  <meta charset="UTF-8" />
+  <title>Sketch</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.11.11/lib/p5.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.11.11/lib/addons/p5.sound.min.js" defer></script>
+  <script src="sketch.js" defer></script>
+</head>
+
+<body>
+  <main></main>
+
+  <div id="menu">
+    <button id="deleteButton">Delete</button>
+  </div>
+
+  <div id="dataBanner">
+    <p>
+      We use your browser's local storage to save data necessary for the proper functioning of the application and
+      to improve your experience. You can accept or reject the storage of non-essential data.
+    </p>
+    <button id="accept-btn" onclick="dataCollect('accepted')">Accept</button>
+    <button id="reject-btn" onclick="dataCollect('denied')">Reject</button>
+  </div>
+
+  <button id="settingsButton" onclick="ui.openSettings();">Settings</button>
+
+  <div id="settingsOverlay"></div>
+
+
+  <input type="file" hidden id="selectFile" accept=".lgs">
+
+  <div id="settings">
+    <div class="settings-header">
+      <h1>Settings</h1>
+      <button id="closeSettingsButton" class="settings-close" onclick="ui.closeSettings()" aria-label="Close settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
     </div>
-    <div id="dataBanner">
-      <p>
-        We use your browser's local storage to save data necessary for the proper functioning of the application and to improve your experience. You can accept or reject the storage of non-essential data.
-      </p>
-      <button id="accept-btn" onclick="dataCollect('accepted')">Accept</button>
-      <button id="reject-btn" onclick="dataCollect('denied')">Reject</button>
+
+    <div class="settings-section">
+      <span class="eyebrow">Sketch</span>
+      <div class="field">
+        <label for="sketchNameInput">Sketch name</label>
+        <input type="text" id="sketchNameInput" placeholder="My sketch">
+      </div>
+      <div class="settings-actions">
+        <button id="exportButton" onclick="sketch.export.file()">Export</button>
+        <button id="importButton" onclick="sketch.import.file()" type="file">Import</button>
+      </div>
     </div>
-  </body>
+
+    <div class="settings-section">
+      <span class="eyebrow">Privacy</span>
+      <p class="settings-desc">Withdraw consent for non-essential local storage at any time.</p>
+      <button id="rejectCookiesButton", onclick="sketch.rejectCockies()">Reject cookies</button>
+    </div>
+
+    <div class="settings-section settings-section--danger">
+      <span class="eyebrow">Danger zone</span>
+      <p class="settings-desc">This permanently deletes your sketch. This can't be undone.</p>
+      <button id="clearSketchButton" onclick="sketch.reset()">Clear sketch</button>
+    </div>
+  </div>
+</body>
+
 </html>

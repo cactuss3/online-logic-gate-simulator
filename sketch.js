@@ -69,6 +69,7 @@ let canvas;
 let buttons = []
 let deleteButton;
 let banner;
+let settingsHtml;
 
 // ---------- SETUP ----------
 function setup(){
@@ -77,11 +78,42 @@ function setup(){
     
     canvas = createCanvas(windowWidth, windowHeight)
     canvas.elt.addEventListener('contextmenu', e => e.preventDefault())
+    settingsHtml = select("#settings").elt
 
     sketch.center()
     setupButtons()
     setupUserExperience()
 
+    
+    
+    select("#selectFile").elt.addEventListener("change", function () {
+        notif.add.log("Loading...")
+        const file = this.files[0];
+
+        if (!file) return;
+
+        if (!file.name.toLowerCase().endsWith(".lgs")) {
+            notif.add.warn("The only types permited are .lgs");
+            this.value = "";
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = async function (event) {
+            const content = event.target.result;
+
+            sketch.import.text(await decrypt(content, "aTotallySecurePassowrd"));
+        };
+
+        reader.onerror = function () {
+            notif.add.warn("The file can't be read.");
+        };
+
+        reader.readAsText(file);
+    });
+    
+    
     notif.add.log("(log) Initialised", "dev")
 }
 function setupUserExperience(){
@@ -852,6 +884,18 @@ const sketch = {
                 compresed[1].push(entity.connection.essential(obj))
             }
             return(JSON.stringify(compresed))
+        },
+        async file(){
+            notif.add.log("Loading...")
+            if(gateList.size == 0){
+                notif.add.log("The sketch is empty")
+                return
+            }
+            if(select("#sketchNameInput").value() == ""){
+                downloadLGSFile(await encrypt(sketch.export.text(), "aTotallySecurePassowrd"), "mySketch.lgs")
+            }else{
+                downloadLGSFile(await encrypt(sketch.export.text(), "aTotallySecurePassowrd"), fixFilename(select("#sketchNameInput").value()) + ".lgs")
+            }
         }
     },
     import: {
@@ -872,6 +916,9 @@ const sketch = {
             }else{
                 return(false)
             }
+        },
+        file(){
+            select("#selectFile").elt.click();
         }
     },
     reset(){
@@ -906,6 +953,14 @@ const sketch = {
         const maxDistance = sqrt((maximus.x - minimus.x)**2 + (maximus.y - minimus.y)**2)
         camera.smoothing.zoomTarget = 1000 / maxDistance
         camera.zoom = 800 / maxDistance
+    },
+    rejectCockies(){
+        if(getItem("dataCollectAccepted") == null){
+            notif.add.log("Don’t worry, no data is being stored.")
+            return
+        }
+        storeItem("dataCollectAccepted", null)
+        dataCollect("denied")
     }
 }
 const notif = {
@@ -1029,8 +1084,19 @@ const notif = {
         pop()
     }
 }
+const ui = {
+    openSettings(){
+        document.getElementById("settings").classList.remove("hide")
+        document.getElementById("settings").classList.add("show")
+    },
+    closeSettings(){
+        document.getElementById("settings").classList.remove("show")
+        document.getElementById("settings").classList.add("hide")
 
-// ---------- MOUSE ----------
+    }
+}
+
+// ---------- MOUSE && INPUTS ----------
 let mouse = {
     drawingConnection: false,
     mode: "idle",
@@ -1314,17 +1380,22 @@ let mouse = {
         entity.gate.moveAtTop(mouse.hoveredGate)
     }
 }
+let disableClick = false
 function mousePressed(e){
+    disableClick = settingsHtml.matches(':hover')
+    if(disableClick) return
     if(mouseButton == LEFT){
         mouse.click()
     }
 }
 function mouseDragged(e){
+    if(disableClick) return
     if(mouseButton == LEFT){
         mouse.drag()
     }
 }
 function mouseReleased(e){
+    if(disableClick) return
     if(mouseButton == LEFT){
         mouse.release()
     }
@@ -1352,6 +1423,18 @@ function keyPressed(){
             mouse.mode = "idle"
             mouse.selected = []
         }
+        if(keyCode == ESCAPE){
+            ui.closeSettings()
+            mouse.drawingConnection = false,
+            mouse.mode = "idle",
+            mouse.selected = [],
+            mouse.start = {x: 0, y: 0},
+            mouse.startWorld = {x: 0, y: 0},
+            mouse.selectingBox = {start: {x: 0, y: 0}, end: {x: 0, y: 0}, active: false},
+            mouse.points = [],
+            mouse.clickAccepted = false,
+            disableClick = true
+        }
     }
 }
 
@@ -1374,18 +1457,18 @@ function invEase(t){
     return (1 - (1 - t) * (2 - (1 - t)));
 }
 
-// DELETE BUTTON
-let deleteButtonEstate = "hide"
+// ---------- DELETE BUTTON LOGIC ----------
+let deleteButtonState = "hide"
 function showDeleteButton() {
     const menu = document.getElementById("menu");
-    deleteButtonEstate = "show"
+    deleteButtonState = "show"
 
     menu.classList.add("hide");
     deleteButton.classList.add("show");
 }
 function hideDeleteButton() {
     const menu = document.getElementById("menu");
-    deleteButtonEstate = "hide"
+    deleteButtonState = "hide"
 
     deleteButton.classList.remove("show");
     menu.classList.remove("hide");
@@ -1396,7 +1479,7 @@ function calculeIfShowDeleteButton(){
     let deltaY = mouseY - pmouseY;
     if(
         mouseY > rect.top - 15 &&
-        deleteButtonEstate == "hide" &&
+        deleteButtonState == "hide" &&
         deltaY > 0 &&
         abs(deltaY) > 3
     ){
@@ -1404,7 +1487,7 @@ function calculeIfShowDeleteButton(){
     }
     else if(
         mouseY < rect.top - 15 &&
-        deleteButtonEstate == "show"
+        deleteButtonState == "show"
     ){
         hideDeleteButton()
     }
@@ -1423,11 +1506,9 @@ function dataCollect(msg){
         storeItem("dataCollectAccepted", true)
     }
     else if(msg == "denied"){
-        notif.add.warn("You'll lose your work when you exit,\nplease be aware...")
+        notif.add.warn("You'll lose your work when you exit,")
+        notif.add.warn("please be aware...")
     }
-}
-function isOnCanvas(e) {
-    return e.target === canvas.elt;
 }
 
 // ---------- LISTENER'S ----------
@@ -1443,3 +1524,95 @@ window.addEventListener("error", (event) => {
     console.log("ERROR:", event)
     notif.add.error("Something went wrong. Please restart the page and try again. If the problem persists, please let us know.")
 })
+
+
+// ---------- encript ----------
+async function encrypt(text, password) {
+    const encoder = new TextEncoder();
+
+    const passwordData = encoder.encode(password);
+    const hash = await crypto.subtle.digest("SHA-256", passwordData);
+
+    const key = await crypto.subtle.importKey(
+        "raw",
+        hash,
+        "AES-GCM",
+        false,
+        ["encrypt"]
+    );
+
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+
+    const encrypted = await crypto.subtle.encrypt(
+        { name: "AES-GCM", iv },
+        key,
+        encoder.encode(text)
+    );
+
+    const result = new Uint8Array(iv.length + encrypted.byteLength);
+    result.set(iv);
+    result.set(new Uint8Array(encrypted), iv.length);
+
+    return btoa(String.fromCharCode(...result));
+}
+async function decrypt(data, password) {
+    const encoder = new TextEncoder();
+    const decoder = new TextDecoder();
+
+    const raw = Uint8Array.from(
+        atob(data),
+        c => c.charCodeAt(0)
+    );
+
+    const iv = raw.slice(0, 12);
+    const encrypted = raw.slice(12);
+
+    const hash = await crypto.subtle.digest(
+        "SHA-256",
+        encoder.encode(password)
+    );
+
+    const key = await crypto.subtle.importKey(
+        "raw",
+        hash,
+        "AES-GCM",
+        false,
+        ["decrypt"]
+    );
+
+    const decrypted = await crypto.subtle.decrypt(
+        { name: "AES-GCM", iv },
+        key,
+        encrypted
+    );
+
+    return decoder.decode(decrypted);
+}
+
+// ---------- files ----------
+function downloadLGSFile(content, fileName = "file.lgs") {
+  if (!fileName.endsWith('.lgs')) {
+    fileName += '.lgs';
+  }
+
+  const blob = new Blob([content], { type: 'text/plain' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  
+  link.href = url;
+  link.download = fileName;
+  
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  
+  URL.revokeObjectURL(url);
+}
+function fixFilename(filename) {
+  return filename
+    .normalize("NFD")               // Separates accents from letters
+    .replace(/[\u0300-\u036f]/g, "") // Removes accents
+    .replace(/\s+/g, "_")            // Replaces one or more spaces with a single _
+    .replace(/[^a-zA-Z0-9_.-]/g, "") // Deletes anything that is not a letter, number, _, . or -
+    .replace(/_+/g, "_");            // Prevents duplicate underscores (e.g., "__")
+}
